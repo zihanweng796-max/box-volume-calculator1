@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>立體方塊最大體積計算器</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #f0f2f5; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 90%; max-width: 400px; text-align: center; }
+        .input-group { text-align: left; margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
+        button { width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; margin-top: 10px; }
+        #result-box { margin-top: 1.5rem; padding: 1rem; background: #e8f6ff; border-radius: 8px; display: none; }
+        .btn-group { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-yes { background: #2ecc71; }
+        .btn-no { background: #95a5a6; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>📦 盒子體積計算器</h2>
+    <div id="main-ui">
+        <div class="input-group">
+            <label>長度 (cm)</label>
+            <input type="number" id="length" placeholder="請輸入長度">
+        </div>
+        <div class="input-group">
+            <label>寬度 (cm)</label>
+            <input type="number" id="width" placeholder="請輸入寬度">
+        </div>
+        <button onclick="calculate()">執行計算</button>
+    </div>
+
+    <div id="result-box">
+        <p>最大體積：<span id="vol-val" style="color:red; font-weight:bold;">0</span> cm³</p>
+        <p>最佳高度：<span id="h-val">0</span> cm</p>
+        <hr>
+        <p>是否繼續下一個？</p>
+        <div class="btn-group">
+            <button onclick="keepGoing()" class="btn-yes">是</button>
+            <button onclick="resetAll()" class="btn-no">否 (清空)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const L = parseFloat(document.getElementById('length').value);
+        const W = parseFloat(document.getElementById('width').value);
+        if (!L || !W || L <= 0 || W <= 0) { alert("請輸入正確數字！"); return; }
+        
+        const term = Math.sqrt(L*L + W*W - L*W);
+        const x = ((L + W) - term) / 6;
+        const maxV = (L - 2*x) * (W - 2*x) * x;
+
+        document.getElementById('vol-val').innerText = maxV.toFixed(2);
+        document.getElementById('h-val').innerText = x.toFixed(2);
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('main-ui').style.display = 'none';
+    }
+
+    function keepGoing() {
+        document.getElementById('result-box').style.display = 'none';
+        document.getElementById('main-ui').style.display = 'block';
+    }
+
+    function resetAll() {
+        document.getElementById('length').value = '';
+        document.getElementById('width').value = '';
+        document.getElementById('result-box').style.display = 'none';
+        document.getElementById('main-ui').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
